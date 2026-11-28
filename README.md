@@ -7,7 +7,7 @@
 This fork continues maintenance of the original client. The **2026 modern Android fix** brings the app back to a buildable,
 installable and usable state on current Android versions and on the current Derpibooru API.
 
-The latest side-load APK is built from this branch. See [Building](#building-modern-android) below.
+The latest side-load APK is available in [Releases](https://github.com/duskshine96/Derpibooru/releases).
 
 ### What was broken
 
