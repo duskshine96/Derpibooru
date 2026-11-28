@@ -23,6 +23,11 @@ public class ImageBottomBarFavoritesTabFragment extends Fragment {
     }
 
     protected void displayInfoInView(View target, DerpibooruImageDetailed info) {
+        if (info.getFavedBy().isEmpty()) {
+            target.findViewById(R.id.textFavedBy).setVisibility(View.GONE);
+            target.findViewById(R.id.gridFavedBy).setVisibility(View.GONE);
+            return;
+        }
         ArrayAdapter<String> aa = new ArrayAdapter<>(getActivity(), R.layout.view_image_detailed_bottom_bar_favorites_item,
                                                      info.getFavedBy());
         ((GridView) target.findViewById(R.id.gridFavedBy)).setAdapter(aa);
