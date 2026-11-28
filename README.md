@@ -1,5 +1,7 @@
 # The Derpibooru Mobile Client for Android
 
+> **This is a public fork of [auzbuzzard/Derpibooru](https://github.com/auzbuzzard/Derpibooru), which is itself a fork of [deliciousblackink/Derpibooru](https://github.com/deliciousblackink/Derpibooru).**
+
 ### Current status
 
 This fork continues maintenance of the original client. The **2026 modern Android fix** brings the app back to a buildable,
