@@ -18,7 +18,8 @@ import derpibooru.derpy.UserManager;
 import derpibooru.derpy.data.server.DerpibooruUser;
 
 public class LoginActivity extends AppCompatActivity {
-    private static final String API_KEY_PAGE = "https://derpibooru.org/users/edit";
+    private static final String API_KEY_PAGE = "https://derpibooru.org/registrations/edit";
+    private static final int REQUEST_WEB_LOGIN = 2001;
 
     private EditText mApiKeyText;
 
@@ -36,12 +37,28 @@ public class LoginActivity extends AppCompatActivity {
                 validateInputDataAndLogin();
             }
         });
+        findViewById(R.id.buttonWebLogin).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                startActivityForResult(new Intent(LoginActivity.this, WebLoginActivity.class),
+                                       REQUEST_WEB_LOGIN);
+            }
+        });
         findViewById(R.id.textApiKeyLink).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(API_KEY_PAGE)));
             }
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_WEB_LOGIN && resultCode == Activity.RESULT_OK) {
+            setResult(Activity.RESULT_OK);
+            finish();
+        }
     }
 
     /* Respond to ActionBar's Up (Back) button */
@@ -62,8 +79,8 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void validateInputDataAndLogin() {
-        String apiKey = mApiKeyText.getText().toString().trim();
-        if (apiKey.isEmpty()) {
+        String apiKey = mApiKeyText.getText().toString().replaceAll("[^A-Za-z0-9]", "");
+        if (apiKey.length() < 10) {
             showSnackbar(R.string.activity_login_invalid_api_key);
             return;
         }
@@ -92,6 +109,7 @@ public class LoginActivity extends AppCompatActivity {
     private void showProgressBar() {
         findViewById(R.id.progressLogin).setVisibility(View.VISIBLE);
         findViewById(R.id.buttonLogin).setVisibility(View.GONE);
+        findViewById(R.id.buttonWebLogin).setVisibility(View.GONE);
 
         mApiKeyText.setEnabled(false);
 
@@ -105,6 +123,7 @@ public class LoginActivity extends AppCompatActivity {
     private void hideProgressBar() {
         findViewById(R.id.progressLogin).setVisibility(View.GONE);
         findViewById(R.id.buttonLogin).setVisibility(View.VISIBLE);
+        findViewById(R.id.buttonWebLogin).setVisibility(View.VISIBLE);
         mApiKeyText.setEnabled(true);
     }
 

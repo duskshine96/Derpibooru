@@ -67,6 +67,27 @@
             android:textColor="@color/colorTextLight"
             android:text="@string/activity_login"
             android:textSize="16sp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="@string/activity_login_or"
+            android:textColor="@color/colorTextLight"
+            android:textSize="14sp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/buttonWebLogin"
+            android:layout_width="fill_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="12dp"
+            android:padding="12dp"
+            android:background="@drawable/selector_button_primary_color"
+            android:textColor="@color/colorTextLight"
+            android:text="@string/activity_login_web"
+            android:textSize="14sp"/>
+
         <derpibooru.derpy.ui.views.AccentColorProgressBar
             android:id="@+id/progressLogin"
             android:layout_width="wrap_content"

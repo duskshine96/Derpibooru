@@ -24,9 +24,11 @@ The latest side-load APK is available in [Releases](https://github.com/duskshine
   `minSdk 21`. AndroidX, Material Components and ButterKnife 10 replace the old support libraries and ButterKnife 7.
 - **Data:** every screen now uses the official JSON API (`/api/v1/json/...`):
   image lists and search, image details, tags, comments, profiles, filters and user filters.
-- **Authentication:** the app signs in with a personal **Derpibooru API key** instead of the e-mail/password form.
-  The key is stored in the app's private preferences. Get it from your profile settings
-  (`https://derpibooru.org/users/edit`) and paste it into the login screen.
+- **Authentication:** sign in with a personal **Derpibooru API key**, or use the e-mail/password form on the real
+  Derpibooru website inside the app. The in-app browser solves the site's anti-bot challenge and then reads the API key
+  from your profile settings, so both ways end up using the official JSON API. The key is stored in the app's private
+  preferences.
+  Get it from your profile settings (`https://derpibooru.org/registrations/edit`) and paste it into the login screen.
 - **Modern Android storage:** sharing uses AndroidX `FileProvider`; downloads use `DownloadManager` without the
   legacy storage permission on Android 10+; the permission is only declared for Android 9 and older.
 - **UI:** Material Components theme, scoped-storage-safe download menu, spoiler placeholders from the API response,

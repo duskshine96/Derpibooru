@@ -18,8 +18,14 @@
     <!-- activity titles -->
     <string name="activity_login">Log in</string>
     <string name="activity_login_api_key">API key</string>
-    <string name="activity_login_api_key_help">Derpibooru now protects its web pages with an anti-bot check, so this app signs in with an API key.</string>
+    <string name="activity_login_api_key_help">Sign in with your API key, or use your e-mail on the Derpibooru website.</string>
     <string name="activity_login_open_profile">Get your API key from your profile settings</string>
+    <string name="activity_login_or">or</string>
+    <string name="activity_login_web">Log in with e-mail on derpibooru.org</string>
+    <string name="activity_web_login_title">Log in with e-mail</string>
+    <string name="activity_web_login_key_not_found">Could not read the API key from the page. Open Profile settings → API Key and try again.</string>
+    <string name="activity_web_login_failed">Could not load the Derpibooru login page. Check your connection.</string>
+    <string name="activity_web_login_success">API key received</string>
     <string name="continue_as_guest">Continue as guest</string>
     <!-- detailed image info -->
     <string name="image_info_uploaded">Uploaded by %1$s\non %2$s</string>

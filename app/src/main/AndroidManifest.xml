@@ -36,6 +36,11 @@
             android:label="@string/activity_login"
             android:screenOrientation="portrait">
         </activity>
+        <activity
+            android:name=".ui.WebLoginActivity"
+            android:label="@string/activity_web_login_title"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustResize"/>
         <!-- used for image sharing -->
         <provider
             android:name="androidx.core.content.FileProvider"

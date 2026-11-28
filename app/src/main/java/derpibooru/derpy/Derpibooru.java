@@ -55,7 +55,7 @@ public class Derpibooru extends Application {
                             }
                             request = request.newBuilder()
                                     .url(builder.build())
-                                    .header("User-Agent", "Derpibooru-Android/2.0.0")
+                                    .header("User-Agent", "Derpibooru-Android/2.0.1")
                                     .build();
                         }
                         return chain.proceed(request);

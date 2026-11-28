@@ -22,15 +22,23 @@ public class ApiKeyStorage {
     }
 
     public String getApiKey() {
-        return mPreferences.getString(KEY_API_KEY, "");
+        return clean(mPreferences.getString(KEY_API_KEY, ""));
     }
 
     public void setApiKey(String apiKey) {
-        mPreferences.edit().putString(KEY_API_KEY, apiKey == null ? "" : apiKey.trim()).apply();
+        mPreferences.edit().putString(KEY_API_KEY, clean(apiKey)).apply();
     }
 
     public void clearApiKey() {
         mPreferences.edit().remove(KEY_API_KEY).apply();
+    }
+
+    /**
+     * Removes invisible characters (zero-width spaces, line breaks, quotes) that
+     * can sneak in when the key is copied from a web page or a chat.
+     */
+    private static String clean(String apiKey) {
+        return apiKey == null ? "" : apiKey.replaceAll("[^A-Za-z0-9]", "");
     }
 
     public int getFilterId() {
