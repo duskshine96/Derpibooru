@@ -2,13 +2,15 @@ package derpibooru.derpy.server.providers;
 
 import android.content.Context;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.List;
 
 import derpibooru.derpy.data.server.DerpibooruFilter;
 import derpibooru.derpy.data.server.DerpibooruImageThumb;
 import derpibooru.derpy.data.server.DerpibooruTagDetailed;
 import derpibooru.derpy.server.QueryHandler;
-import derpibooru.derpy.server.parsers.RankingImageListParser;
+import derpibooru.derpy.server.parsers.ImageListParser;
 
 public class RankingImageListProvider extends ImageListProvider {
     private static final String ALL_TIME = "520w";
@@ -69,19 +71,53 @@ public class RankingImageListProvider extends ImageListProvider {
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
         sb.append(DERPIBOORU_DOMAIN);
-        sb.append("lists.json");
-        sb.append("?last=");
-        sb.append(mTime);
-        sb.append("&perpage=");
+        sb.append(DERPIBOORU_API_ENDPOINT);
+        sb.append("search/images?q=");
+        if (ALL_TIME.equals(mTime)) {
+            sb.append("*");
+        } else {
+            try {
+                sb.append(URLEncoder.encode("created_at.gte:" + dateLimit(), "UTF-8"));
+            } catch (UnsupportedEncodingException e) {
+                /* UTF-8 is always available */
+                sb.append("*");
+            }
+        }
+        sb.append("&sf=");
+        sb.append(mListType == RankingsType.TopScoring ? "score" : "comment_count");
+        sb.append("&sd=desc");
+        sb.append("&per_page=");
         sb.append(IMAGES_PER_PAGE);
         sb.append("&page=");
         sb.append(super.getCurrentPage());
         return sb.toString();
     }
 
+    private String dateLimit() {
+        int amount;
+        long multiplier;
+        if (mTime.endsWith("h")) {
+            amount = Integer.parseInt(mTime.substring(0, mTime.length() - 1));
+            multiplier = 60L * 60L * 1000L;
+        } else if (mTime.endsWith("d")) {
+            amount = Integer.parseInt(mTime.substring(0, mTime.length() - 1));
+            multiplier = 24L * 60L * 60L * 1000L;
+        } else if (mTime.endsWith("w")) {
+            amount = Integer.parseInt(mTime.substring(0, mTime.length() - 1));
+            multiplier = 7L * 24L * 60L * 60L * 1000L;
+        } else {
+            amount = 0;
+            multiplier = 0;
+        }
+        long limit = System.currentTimeMillis() - amount * multiplier;
+        java.text.SimpleDateFormat format = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+        format.setTimeZone(java.util.TimeZone.getTimeZone("UTC"));
+        return format.format(new java.util.Date(limit));
+    }
+
     @Override
     public void fetchImages(List<DerpibooruTagDetailed> spoileredTags) {
-        super.executeQuery(new RankingImageListParser(mListType, spoileredTags));
+        super.executeQuery(new ImageListParser(spoileredTags));
     }
 
     public enum RankingsType {

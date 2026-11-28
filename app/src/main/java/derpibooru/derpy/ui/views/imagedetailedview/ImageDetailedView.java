@@ -1,11 +1,14 @@
 package derpibooru.derpy.ui.views.imagedetailedview;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.FragmentManager;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.FragmentManager;
+import androidx.appcompat.widget.Toolbar;
+import com.google.android.material.snackbar.Snackbar;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -15,7 +18,7 @@ import com.bumptech.glide.load.resource.drawable.GlideDrawable;
 import java.util.EnumSet;
 import java.util.Locale;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruFilter;
@@ -27,10 +30,10 @@ import derpibooru.derpy.ui.presenters.ImageInteractionPresenter;
 import static derpibooru.derpy.ui.animators.ImageDetailedViewAnimator.BottomBarExtensionState;
 
 public class ImageDetailedView extends LinearLayout {
-    @Bind(R.id.toolbar) Toolbar toolbar;
-    @Bind(R.id.topBar) ImageTopBarView topBar;
-    @Bind(R.id.bottomBar) ImageBottomBarView bottomBar;
-    @Bind(R.id.transparentOverlay) View transparentOverlay;
+    @BindView(R.id.toolbar) Toolbar toolbar;
+    @BindView(R.id.topBar) ImageTopBarView topBar;
+    @BindView(R.id.bottomBar) ImageBottomBarView bottomBar;
+    @BindView(R.id.transparentOverlay) View transparentOverlay;
 
     private ImageDetailedViewAnimator mAnimator;
     private ImageDetailedViewHandler mCallbackHandler;
@@ -112,20 +115,30 @@ public class ImageDetailedView extends LinearLayout {
     }
 
     private void initializeInteractionPresenter() {
-        int id = mCallbackHandler.getImage().getThumb().getId();
+        final int id = mCallbackHandler.getImage().getThumb().getId();
         ImageInteractionPresenter presenter =
                 new ImageInteractionPresenter(id, topBar.buttonScore, bottomBar.buttonFave,
                                               topBar.buttonUpvote, topBar.buttonDownvote) {
-            @NonNull
-            @Override
-            protected EnumSet<DerpibooruImageInteraction.InteractionType> getInteractionsSet() {
-                return mCallbackHandler.getImage().getThumb().getImageInteractions();
-            }
+                    @NonNull
+                    @Override
+                    protected EnumSet<DerpibooruImageInteraction.InteractionType> getInteractionsSet() {
+                        return mCallbackHandler.getImage().getThumb().getImageInteractions();
+                    }
 
-            @Override
-            protected void onInteractionFailed() {
-                /* TODO: pop up an error screen */
-            }
+                    @Override
+                    protected void onInteractionFailed() {
+                        Snackbar.make(ImageDetailedView.this, R.string.interaction_api_unavailable,
+                                      Snackbar.LENGTH_LONG)
+                                .setAction(R.string.open_in_browser, new OnClickListener() {
+                                    @Override
+                                    public void onClick(View view) {
+                                        getContext().startActivity(new Intent(
+                                                Intent.ACTION_VIEW,
+                                                Uri.parse("https://derpibooru.org/" + id)));
+                                    }
+                                })
+                                .show();
+                    }
 
             @Override
             protected void onInteractionCompleted(DerpibooruImageInteraction result) {

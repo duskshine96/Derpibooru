@@ -1,7 +1,7 @@
 package derpibooru.derpy.ui.fragments.imageactivity.tabs;
 
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +10,7 @@ import android.widget.TextView;
 
 import java.util.Locale;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruImageDetailed;
@@ -23,9 +23,9 @@ import derpibooru.derpy.ui.views.imagedetailedview.ImageTagView;
 public class ImageBottomBarInfoTabFragment extends Fragment {
     private ImageTagView.OnTagClickListener mTagListener;
 
-    @Bind(R.id.textUploaded) TextView textUploaded;
-    @Bind(R.id.textDescription) TextView textDescription;
-    @Bind(R.id.layoutImageTags) FlowLayout layoutTags;
+    @BindView(R.id.textUploaded) TextView textUploaded;
+    @BindView(R.id.textDescription) TextView textDescription;
+    @BindView(R.id.layoutImageTags) FlowLayout layoutTags;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,

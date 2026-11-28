@@ -1,18 +1,18 @@
 package derpibooru.derpy.ui.fragments.imageactivity.tabs;
 
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.widget.SwipeRefreshLayout;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import java.util.List;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.internal.CommentReplyItem;
@@ -30,8 +30,8 @@ import derpibooru.derpy.ui.presenters.PaginatedListPresenter;
 public class ImageBottomBarCommentListTabFragment extends Fragment {
     private PaginatedListPresenter<DerpibooruComment> mCommentListPresenter;
 
-    @Bind(R.id.layoutCommentsRefresh) SwipeRefreshLayout refreshLayout;
-    @Bind(R.id.viewComments) RecyclerView recyclerView;
+    @BindView(R.id.layoutCommentsRefresh) SwipeRefreshLayout refreshLayout;
+    @BindView(R.id.viewComments) RecyclerView recyclerView;
 
     private CommentListAdapter.OnCommentCountChangeListener mCommentCountChangeListener;
     private Bundle mSavedInstanceState;

@@ -2,10 +2,10 @@ package derpibooru.derpy.ui.adapters;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.content.ContextCompat;
-import android.support.v7.widget.RecyclerView;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.FragmentManager;
+import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,7 +22,7 @@ import java.util.NoSuchElementException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import de.hdodenhof.circleimageview.CircleImageView;
 import derpibooru.derpy.R;
@@ -163,10 +163,10 @@ public abstract class CommentListAdapter extends RecyclerViewPaginationAdapter<D
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        @Bind(R.id.imageAvatar) CircleImageView imageAvatar;
-        @Bind(R.id.textAuthor) TextView textAuthor;
-        @Bind(R.id.textPostedAt) TextView textPostedAt;
-        @Bind(R.id.textComment) HtmlPostBodyTextView textComment;
+        @BindView(R.id.imageAvatar) CircleImageView imageAvatar;
+        @BindView(R.id.textAuthor) TextView textAuthor;
+        @BindView(R.id.textPostedAt) TextView textPostedAt;
+        @BindView(R.id.textComment) HtmlPostBodyTextView textComment;
 
         ViewHolder(View v) {
             super(v);

@@ -1,17 +1,13 @@
 package derpibooru.derpy.server.parsers;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.nodes.Element;
-import org.jsoup.select.Elements;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.List;
 
 import derpibooru.derpy.data.comparators.DerpibooruTagTypeComparator;
 import derpibooru.derpy.data.server.DerpibooruImageDetailed;
@@ -19,140 +15,90 @@ import derpibooru.derpy.data.server.DerpibooruImageInteraction;
 import derpibooru.derpy.data.server.DerpibooruImageThumb;
 import derpibooru.derpy.data.server.DerpibooruTag;
 import derpibooru.derpy.server.parsers.objects.ImageInteractionsParserObject;
-import derpibooru.derpy.server.parsers.objects.JsDatastoreParserObject;
-import derpibooru.derpy.server.parsers.objects.HeaderParserObject;
 
+/**
+ * Parses {@code GET /api/v1/json/images/{id}}.
+ */
 public class ImageDetailedParser implements ServerResponseParser<DerpibooruImageDetailed> {
-    private static final Pattern PATTERN_WHITESPACE = Pattern.compile("\\s");
-    private static final Pattern PATTERN_TAG_NUMBER_OF_IMAGES = Pattern.compile("(?!\\()([\\d*\\.]+)(?=\\))");
-
-    private ImageInteractionsParserObject mInteractions;
-
     @Override
     public DerpibooruImageDetailed parseResponse(String rawResponse) throws Exception {
-        Document doc = Jsoup.parse(rawResponse);
+        JSONObject root = new JSONObject(rawResponse);
+        JSONObject image = root.getJSONObject("image");
 
-        HeaderParserObject header = new HeaderParserObject(doc);
-        if (header.isLoggedIn()) {
-            JsDatastoreParserObject jsDatastore = new JsDatastoreParserObject(doc);
-            mInteractions = new ImageInteractionsParserObject(jsDatastore.getInteractions().toString());
-        }
+        JSONArray interactionsJson = root.optJSONArray("interactions");
+        ImageInteractionsParserObject interactions = new ImageInteractionsParserObject(
+                interactionsJson == null ? "[]" : interactionsJson.toString());
 
-        String imageSourceUrl = parseSourceUrl(doc);
-        String imageDownloadUrl = parseDownloadUrl(doc);
-        String imageUploader = parseUploader(doc);
-        String imageDescription = parseDescription(doc);
-        String imageCreatedAt = parseDateCreatedAt(doc);
-        ArrayList<String> imageFavedBy = parseFavedBy(doc);
-        ArrayList<DerpibooruTag> imageTags = parseTags(doc);
+        int imageId = image.getInt("id");
+        JSONObject representations = image.optJSONObject("representations");
+        String thumbUrl = representations == null ? "" : absoluteUrl(representations.optString("thumb", ""));
+        String largeUrl = representations == null ? "" : absoluteUrl(representations.optString("large", ""));
+        String downloadUrl = representations == null ? "" : absoluteUrl(representations.optString("full", largeUrl));
 
-        return new DerpibooruImageDetailed(getImage(doc), imageSourceUrl, imageDownloadUrl, imageUploader,
-                                           imageDescription, imageCreatedAt, imageTags, imageFavedBy);
-    }
-
-    private String parseSourceUrl(Document doc) {
-        Element source = doc.select("input#image_source_url").first();
-        String imageSourceUrl = "";
-        if (source != null) {
-            imageSourceUrl = source.attr("value");
-        }
-        return imageSourceUrl;
-    }
-
-    private String parseDownloadUrl(Document doc) throws JSONException {
-        Element imageContainer = getImageContainer(doc);
-        return ("https:" + new JSONObject(imageContainer.attr("data-uris")).getString("full"));
-    }
-
-    private String parseUploader(Document doc) {
-        Element upld = doc.select("span.image_uploader").first();
-        if (upld.select("a").first() != null) {
-            return upld.select("a").first().text();
-        } else {
-            return upld.select("strong").first().text();
-        }
-        /* TODO: parse uploader's badges */
-    }
-
-    private String parseDescription(Document doc) {
-        Element descr = doc.select("image-description__text").first();
-        String imageDescription = "";
-        if (descr != null) {
-            imageDescription = descr.html();
-        }
-        return imageDescription;
-    }
-
-    private String parseDateCreatedAt(Document doc) {
-        Element date = doc.select("time").first();
-        return date.attr("datetime");
-    }
-
-    private ArrayList<String> parseFavedBy(Document doc) {
-        Elements users = doc.select("a.interaction-user-list-item");
-        ArrayList<String> imageFavedBy = new ArrayList<>();
-        for (Element user : users) {
-            imageFavedBy.add(user.text());
-        }
-        return imageFavedBy;
-    }
-
-    private ArrayList<DerpibooruTag> parseTags(Document doc) {
-        Elements tags = doc.select("span[^data-tag]");
-        ArrayList<DerpibooruTag> imageTags = new ArrayList<>();
-        for (Element tag : tags) {
-            int tagId = Integer.parseInt(tag.attr("data-tag-id"));
-            int tagImgCount = parseNumberOfImagesFromTagText(tag.text());
-            String tagName = tag.attr("data-tag-name");
-            imageTags.add(new DerpibooruTag(tagId, tagImgCount, tagName));
-        }
-        Collections.sort(imageTags, new DerpibooruTagTypeComparator(false));
-        return imageTags;
-    }
-
-    private int parseNumberOfImagesFromTagText(String renderedTagText) {
-        /* alternate hairstyle (7280) +SH
-         * ->
-         * alternatehairstyle(7280)+SH */
-        String s = PATTERN_WHITESPACE.matcher(renderedTagText).replaceAll("");
-        /* alternatehairstyle(7280)+SH
-         * ->
-         * 7280 */
-        Matcher m = PATTERN_TAG_NUMBER_OF_IMAGES.matcher(s);
-        int numberOfImages = 0;
-        while (m.find()) {
-             /* handle cases like
-              * excalibur(1981)(3)+SH
-              * where the matcher will have two "find()" matches
-              */
-            numberOfImages = Integer.parseInt(m.group(m.groupCount() - 1));
-        }
-        return numberOfImages;
-    }
-
-    private DerpibooruImageThumb getImage(Document doc) throws JSONException {
-        Element imageContainer = getImageContainer(doc);
-
-        int imageId = Integer.parseInt(imageContainer.attr("data-image-id"));
-        EnumSet interactions = EnumSet.noneOf(DerpibooruImageInteraction.InteractionType.class);
-        if (mInteractions != null) {
-            interactions = mInteractions.getImageInteractionsForImage(imageId);
-        }
+        EnumSet<DerpibooruImageInteraction.InteractionType> imageInteractions =
+                interactions.getImageInteractionsForImage(imageId);
 
         DerpibooruImageThumb thumb = new DerpibooruImageThumb(
                 imageId,
-                Integer.parseInt(imageContainer.attr("data-upvotes")),
-                Integer.parseInt(imageContainer.attr("data-downvotes")),
-                Integer.parseInt(imageContainer.attr("data-faves")),
-                Integer.parseInt(imageContainer.attr("data-comment-count")),
-                "https:" + new JSONObject(imageContainer.attr("data-uris")).getString("thumb"),
-                "https:" + new JSONObject(imageContainer.attr("data-uris")).getString("large"),
-                "", interactions
-        );
-        return thumb;
+                image.optInt("upvotes", 0),
+                image.optInt("downvotes", 0),
+                image.optInt("faves", 0),
+                image.optInt("comment_count", 0),
+                thumbUrl,
+                largeUrl,
+                "",
+                imageInteractions);
+
+        String uploader = image.optString("uploader", "");
+        if (uploader.isEmpty() || "null".equals(uploader)) {
+            uploader = "Unknown";
+        }
+
+        String description = MarkdownToHtml.convert(image.optString("description", ""));
+
+        List<DerpibooruTag> tags = parseTags(image);
+        List<String> favedBy = Collections.emptyList();
+
+        return new DerpibooruImageDetailed(
+                thumb,
+                image.optString("source_url", ""),
+                downloadUrl,
+                uploader,
+                description,
+                image.optString("created_at", ""),
+                tags,
+                favedBy);
     }
 
-    private Element getImageContainer(Document doc) {
-        return doc.select("div.image-show-container").first();
+    private List<DerpibooruTag> parseTags(JSONObject image) throws JSONException {
+        JSONArray names = image.optJSONArray("tags");
+        JSONArray ids = image.optJSONArray("tag_ids");
+        List<DerpibooruTag> tags = new ArrayList<>();
+        if (names == null) {
+            return tags;
+        }
+        for (int i = 0; i < names.length(); i++) {
+            String name = names.optString(i, "");
+            if (name.isEmpty()) {
+                continue;
+            }
+            int id = (ids != null && i < ids.length()) ? ids.optInt(i, 0) : 0;
+            tags.add(new DerpibooruTag(id, 0, name));
+        }
+        Collections.sort(tags, new DerpibooruTagTypeComparator(false));
+        return tags;
+    }
+
+    private String absoluteUrl(String url) {
+        if (url == null || url.isEmpty()) {
+            return "";
+        }
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            return url;
+        }
+        if (url.startsWith("//")) {
+            return "https:" + url;
+        }
+        return "https:" + url;
     }
 }

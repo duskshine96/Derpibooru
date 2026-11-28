@@ -35,42 +35,17 @@ public class CommentListProvider extends PaginatedListProvider<DerpibooruComment
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
         sb.append(DERPIBOORU_DOMAIN);
-        sb.append("images/");
+        sb.append(DERPIBOORU_API_ENDPOINT);
+        sb.append("search/comments?q=image_id:");
         sb.append(mImageId);
-        sb.append("/comments");
-        sb.append("?page=");
+        sb.append("&per_page=25");
+        sb.append("&page=");
         sb.append(getCurrentPage());
         return sb.toString();
     }
 
     @Override
     public void fetch() {
-        /* TODO: shorten & clean this up */
-        /* FIXME: code dupe see CommentProvider */
-        new TagProvider(mContext, new QueryHandler<List<DerpibooruTagDetailed>>() {
-            @Override
-            public void onQueryExecuted(final List<DerpibooruTagDetailed> spoileredTags) {
-                new TagProvider(mContext, new QueryHandler<List<DerpibooruTagDetailed>>() {
-                    @Override
-                    public void onQueryExecuted(List<DerpibooruTagDetailed> hiddenTags) {
-                        fetchWithTags(spoileredTags, hiddenTags);
-                    }
-
-                    @Override
-                    public void onQueryFailed() {
-                        mHandler.onQueryFailed();
-                    }
-                }).tags(mFilter.getHiddenTags()).fetch();
-            }
-
-            @Override
-            public void onQueryFailed() {
-                mHandler.onQueryFailed();
-            }
-        }).tags(mFilter.getSpoileredTags()).fetch();
-    }
-
-    private void fetchWithTags(List<DerpibooruTagDetailed> spoileredTags, List<DerpibooruTagDetailed> hiddenTags) {
-        super.executeQuery(new CommentListParser(spoileredTags, hiddenTags));
+        super.executeQuery(new CommentListParser());
     }
 }

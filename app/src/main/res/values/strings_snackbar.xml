@@ -3,8 +3,11 @@
     <!-- error messages -->
     <string name="activity_login_invalid_email">Incorrect e-mail</string>
     <string name="activity_login_invalid_password">The password is too short</string>
-    <string name="activity_login_failed_request">Incorrect e-mail and/or password</string>
+    <string name="activity_login_invalid_api_key">Enter your Derpibooru API key</string>
+    <string name="activity_login_failed_request">Could not validate the API key. Check your connection and try again</string>
     <string name="activity_filters_failed_to_fetch_list">Failed to load available filters</string>
     <string name="activity_filters_failed_to_change_filter">Failed to set the filter. Try tapping refresh in navigation menu</string>
     <string name="paginated_list_presenter_failed_to_fetch_list">An error occurred</string>
+    <string name="interaction_api_unavailable">Faving and voting are not available through the Derpibooru API. Open the image on the website to do that.</string>
+    <string name="open_in_browser">Open</string>
 </resources>

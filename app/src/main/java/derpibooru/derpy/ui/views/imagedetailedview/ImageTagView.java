@@ -1,7 +1,7 @@
 package derpibooru.derpy.ui.views.imagedetailedview;
 
 import android.content.Context;
-import android.support.v4.content.ContextCompat;
+import androidx.core.content.ContextCompat;
 import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -12,7 +12,7 @@ import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnTouch;
 import derpibooru.derpy.R;
@@ -25,7 +25,7 @@ public class ImageTagView extends LinearLayout {
     private int mTextViewBackgroundColorId;
     private int mTextViewBackgroundActiveColorId;
 
-    @Bind(R.id.textTag) TextView textTag;
+    @BindView(R.id.textTag) TextView textTag;
 
     public ImageTagView(Context context) {
         super(context);
@@ -117,7 +117,8 @@ public class ImageTagView extends LinearLayout {
     }
 
     private void setTextSpanStyle(int tagNameSpanStyle) {
-        String numberOfImages = String.format(" (%d)", mTag.getNumberOfImages());
+        String numberOfImages = mTag.getNumberOfImages() > 0
+                ? String.format(" (%d)", mTag.getNumberOfImages()) : "";
 
         Spannable text = new SpannableString(mTag.getName() + numberOfImages);
         text.setSpan(new TextAppearanceSpan(getContext(), tagNameSpanStyle), 0,

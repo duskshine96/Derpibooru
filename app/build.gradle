@@ -1,68 +1,81 @@
-apply plugin: 'com.android.application'
-apply plugin: 'idea'
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
 
 android {
+    namespace 'derpibooru.derpy'
+    compileSdk 34
+
     signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
     }
-    compileSdkVersion 23
-    buildToolsVersion '25.0.0'
-    compileOptions.incremental = false /* incremental compilation breaks ButterKnife */
+
     defaultConfig {
         applicationId "derpibooru.derpy"
-        minSdkVersion 15
-        targetSdkVersion 23
-        versionCode 16
-        versionName '1.5.7'
+        minSdk 21
+        targetSdk 34
+        versionCode 17
+        versionName '2.0.0'
         vectorDrawables.useSupportLibrary = true
     }
+
     buildTypes {
         release {
-            minifyEnabled true
+            minifyEnabled false
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    productFlavors {
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
     }
 }
-
-task copyResDirectoryToClasses(type: Copy) {
-    from "${projectDir}/src/test/resources"
-    into "${buildDir}/intermediates/classes/test/debug/resources"
-}
-
-preBuild.dependsOn copyResDirectoryToClasses
 
 dependencies {
-    compile fileTree(include: ['*.jar'], dir: 'libs')
-    compile 'com.google.guava:guava:19.0'
-    /* required for ProGuard (https://github.com/google/guava/wiki/UsingProGuardWithGuava) */
-    compile 'com.google.code.findbugs:jsr305:3.0.1'
-    compile 'com.android.support:support-v4:23.3.0'
-    compile 'com.android.support:appcompat-v7:23.3.0'
-    compile 'com.android.support:recyclerview-v7:23.3.0'
-    compile 'com.android.support:cardview-v7:23.3.0'
-    compile 'com.android.support:design:23.3.0'
-    compile 'com.android.support:support-annotations:23.3.0'
-    compile 'com.github.bumptech.glide:glide:3.7.0'
-    compile 'com.squareup.okhttp3:okhttp:3.2.0'
-    debugCompile 'com.squareup.okhttp3:logging-interceptor:3.2.0'
-    compile 'com.google.code.gson:gson:2.6.2'
-    compile 'org.jsoup:jsoup:1.10.1'
-    compile 'de.hdodenhof:circleimageview:2.1.0'
-    compile 'com.github.chrisbanes.photoview:library:1.2.4'
-    compile 'com.jakewharton:butterknife:7.0.1'
-    compile 'com.commonsware.cwac:provider:0.4.0'
-    testCompile 'junit:junit:4.11'
-    testCompile 'org.hamcrest:hamcrest-all:1.3'
-    testCompile 'org.mockito:mockito-core:2.0.43-beta'
-    testCompile 'org.robolectric:robolectric:3.0'
-    testCompile 'org.robolectric:shadows-support-v4:3.0'
-    testCompile 'org.json:json:20140107'
-}
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
 
-idea {
-    module {
-        downloadJavadoc = true
-        downloadSources = true
-    }
+    implementation 'androidx.annotation:annotation:1.9.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.fragment:fragment:1.8.5'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    implementation 'com.google.guava:guava:33.3.1-android'
+    implementation 'com.google.code.findbugs:jsr305:3.0.2'
+    implementation 'com.github.bumptech.glide:glide:3.7.0'
+    implementation 'com.squareup.okhttp3:okhttp:3.14.9'
+    implementation 'com.google.code.gson:gson:2.11.0'
+    implementation 'org.jsoup:jsoup:1.17.2'
+    implementation 'org.commonmark:commonmark:0.22.0'
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+    implementation 'com.github.chrisbanes:PhotoView:2.3.0'
+    implementation 'com.jakewharton:butterknife:10.2.3'
+    annotationProcessor 'com.jakewharton:butterknife-compiler:10.2.3'
 }

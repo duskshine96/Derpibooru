@@ -18,6 +18,11 @@ abstract class AuthenticatedApiRequester<T> extends Requester<T> {
     protected abstract void onApiKeyFetched(String apiKey);
 
     protected void fetchApiKey() {
+        String cached = ((Derpibooru) mContext.getApplicationContext()).getApiKey();
+        if (!cached.isEmpty()) {
+            onApiKeyFetched(cached);
+            return;
+        }
         new ApiKeyProvider(mContext, new QueryHandler<String>() {
             @Override
             public void onQueryExecuted(String key) {

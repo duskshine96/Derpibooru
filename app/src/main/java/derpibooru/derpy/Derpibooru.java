@@ -2,34 +2,30 @@ package derpibooru.derpy;
 
 import android.app.Application;
 
-import java.util.List;
+import java.io.IOException;
 
-import derpibooru.derpy.storage.CookieStorage;
-import okhttp3.Cookie;
-import okhttp3.CookieJar;
+import derpibooru.derpy.storage.ApiKeyStorage;
 import okhttp3.HttpUrl;
+import okhttp3.Interceptor;
 import okhttp3.OkHttpClient;
+import okhttp3.Request;
+import okhttp3.Response;
 
 public class Derpibooru extends Application {
+    private static final String API_HOST = "derpibooru.org";
+    private static final String API_PATH_PREFIX = "/api/v1/json/";
+
     /**
      * An application-wide OkHttpClient that provides connection re-use, a shared response
      * cache, etc.
-     *
-     * @see <a href="https://plus.google.com/118239425803358296962/posts/5nzAvPaitHu">OkHttpClient is designed to be treated as a singleton</a>
      */
     private OkHttpClient mHttpClient;
-    private CookieStorage mCookieStorage;
-
-    /**
-     * Contains the API key for data manipulation requests. It is retrieved on the
-     * application start and is <b>never</b> kept in the device's persistent storage.
-     */
-    private String mApiKey;
+    private ApiKeyStorage mApiKeyStorage;
 
     @Override
     public void onCreate() {
         super.onCreate();
-        mCookieStorage = new CookieStorage(getApplicationContext());
+        mApiKeyStorage = new ApiKeyStorage(getApplicationContext());
         initializeHttpClient();
     }
 
@@ -39,45 +35,56 @@ public class Derpibooru extends Application {
 
     private void initializeHttpClient() {
         mHttpClient = new OkHttpClient.Builder()
-                .followRedirects(false) /* login page redirect is breaking the authentication */
-                .cookieJar(new CookieJar() {
+                .addInterceptor(new Interceptor() {
                     @Override
-                    public void saveFromResponse(HttpUrl url, List<Cookie> cookies) {
-                        mCookieStorage.setCookies(url.host(), cookies);
-                    }
+                    public Response intercept(Chain chain) throws IOException {
+                        Request request = chain.request();
+                        HttpUrl url = request.url();
 
-                    @Override
-                    public List<Cookie> loadForRequest(HttpUrl url) {
-                        return mCookieStorage.getCookies(url.host());
+                        if (API_HOST.equals(url.host())) {
+                            HttpUrl.Builder builder = url.newBuilder();
+                            String apiKey = getApiKey();
+                            if (!apiKey.isEmpty() && url.queryParameter("key") == null) {
+                                builder.addQueryParameter("key", apiKey);
+                            }
+                            int filterId = getFilterId();
+                            if (filterId > 0
+                                    && url.encodedPath().startsWith(API_PATH_PREFIX)
+                                    && url.queryParameter("filter_id") == null) {
+                                builder.addQueryParameter("filter_id", Integer.toString(filterId));
+                            }
+                            request = request.newBuilder()
+                                    .url(builder.build())
+                                    .header("User-Agent", "Derpibooru-Android/2.0.0")
+                                    .build();
+                        }
+                        return chain.proceed(request);
                     }
                 })
-                /* OkHttp Request Logging (Debug)
-                 *
-                 * note: the code, if left uncommented, will break release build (HttpLoggingInterceptor is debugCompile in Gradle script)
-                 *       using comments because BuildConfig.DEBUG always returns false (I use AS2.0) and other build type checks are too hacky to go into production */
-                /*
-                .addInterceptor(new okhttp3.logging.HttpLoggingInterceptor(
-                        new okhttp3.logging.HttpLoggingInterceptor.Logger() {
-                    @Override
-                    public void log(String s) {
-                        android.util.Log.e("okhttp request", s);
-                    }
-                }).setLevel(okhttp3.logging.HttpLoggingInterceptor.Level.BASIC))
-                */
                 .build();
     }
 
     /**
-     * Returns the API key associated with the current user.
+     * Returns the API key associated with the current user, or an empty string.
      */
     public String getApiKey() {
-        return mApiKey;
+        return mApiKeyStorage.getApiKey();
     }
 
-    /**
-     * Sets the user's API key.
-     */
     public void setApiKey(String key) {
-        mApiKey = key;
+        mApiKeyStorage.setApiKey(key);
+    }
+
+    public void clearApiKey() {
+        mApiKeyStorage.clearApiKey();
+        mApiKeyStorage.setFilterId(0);
+    }
+
+    public int getFilterId() {
+        return mApiKeyStorage.getFilterId();
+    }
+
+    public void setFilterId(int filterId) {
+        mApiKeyStorage.setFilterId(filterId);
     }
 }

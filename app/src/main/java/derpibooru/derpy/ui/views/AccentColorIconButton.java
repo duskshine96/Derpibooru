@@ -4,8 +4,8 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
-import android.support.annotation.Nullable;
-import android.support.v4.content.ContextCompat;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -126,9 +126,9 @@ public class AccentColorIconButton extends RelativeLayout {
             if (attrs != null) {
                 TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.AccentColorIconButton);
                 try {
-                    setButtonText(a.getString(R.styleable.AccentColorIconButton_buttonText));
-                    if (a.getDrawable(R.styleable.AccentColorIconButton_buttonIcon) != null) {
-                        setIcon(a.getDrawable(R.styleable.AccentColorIconButton_buttonIcon));
+                    setButtonText(a.getString(R.styleable.AccentColorIconButton_accentButtonText));
+                    if (a.getDrawable(R.styleable.AccentColorIconButton_accentButtonIcon) != null) {
+                        setIcon(a.getDrawable(R.styleable.AccentColorIconButton_accentButtonIcon));
                     }
                 } finally {
                     a.recycle();

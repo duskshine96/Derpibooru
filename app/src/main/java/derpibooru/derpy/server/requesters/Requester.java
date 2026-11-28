@@ -3,7 +3,7 @@ package derpibooru.derpy.server.requesters;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 
 import java.util.Map;
 

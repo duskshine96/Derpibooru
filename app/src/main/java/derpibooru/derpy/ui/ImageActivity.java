@@ -2,12 +2,12 @@ package derpibooru.derpy.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
 import android.widget.FrameLayout;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruImageDetailed;
@@ -24,7 +24,7 @@ public class ImageActivity extends AppCompatActivity {
     public static final String EXTRAS_IMAGE_DETAILED = "derpibooru.derpy.ImageDetailed";
     public static final String EXTRAS_IMAGE_ID = "derpibooru.derpy.ImageId";
 
-    @Bind(R.id.fragmentLayout) FrameLayout contentLayout;
+    @BindView(R.id.fragmentLayout) FrameLayout contentLayout;
 
     private DerpibooruImageDetailed mImage;
 

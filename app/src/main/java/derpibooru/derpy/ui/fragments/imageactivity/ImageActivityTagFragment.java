@@ -1,9 +1,9 @@
 package derpibooru.derpy.ui.fragments.imageactivity;
 
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.appcompat.widget.Toolbar;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,7 +15,7 @@ import com.bumptech.glide.Glide;
 import java.util.Collections;
 import java.util.List;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import derpibooru.derpy.R;
@@ -27,16 +27,16 @@ public class ImageActivityTagFragment extends Fragment {
     public static final String EXTRAS_TAG_ID = "derpibooru.derpy.TagId";
     private static final String EXTRAS_FETCHED_TAG = "derpibooru.derpy.FetchedTag";
 
-    @Bind(R.id.toolbar) Toolbar toolbar;
+    @BindView(R.id.toolbar) Toolbar toolbar;
 
-    @Bind(R.id.textTag) TextView textTagName;
-    @Bind(R.id.viewTagImage) ImageView viewTagImage;
-    @Bind(R.id.textTagShortDescription) TextView textTagShortDescription;
-    @Bind(R.id.textTagDescription) TextView textTagDescription;
+    @BindView(R.id.textTag) TextView textTagName;
+    @BindView(R.id.viewTagImage) ImageView viewTagImage;
+    @BindView(R.id.textTagShortDescription) TextView textTagShortDescription;
+    @BindView(R.id.textTagDescription) TextView textTagDescription;
 
-    @Bind(R.id.layoutRoot) View rootView;
-    @Bind(R.id.progressTag) View progressBar;
-    @Bind(R.id.layoutUserActions) View userActions;
+    @BindView(R.id.layoutRoot) View rootView;
+    @BindView(R.id.progressTag) View progressBar;
+    @BindView(R.id.layoutUserActions) View userActions;
 
     private ImageActivityTagFragmentHandler mActivityCallbacks;
     private DerpibooruTagDetailed mFetchedTag;

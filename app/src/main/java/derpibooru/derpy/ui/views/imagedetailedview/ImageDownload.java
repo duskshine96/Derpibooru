@@ -3,6 +3,7 @@ package derpibooru.derpy.ui.views.imagedetailedview;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Environment;
 
 import java.io.File;
@@ -37,6 +38,10 @@ class ImageDownload {
     }
 
     boolean isDownloaded() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            /* Scoped storage: the app cannot inspect DownloadManager's public files directly. */
+            return false;
+        }
         String path = getAbsolutePathToFile(mUri);
         return new File(path).exists();
     }
@@ -67,7 +72,9 @@ class ImageDownload {
     private class DownloaderRunnable implements Runnable {
         @Override
         public void run() {
-            mkdirs();
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                mkdirs();
+            }
             DownloadManager manager = (DownloadManager)
                     mContext.getSystemService(Context.DOWNLOAD_SERVICE);
             DownloadManager.Request request = new DownloadManager.Request(mUri);

@@ -1,7 +1,7 @@
 package derpibooru.derpy.server.parsers.objects;
 
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -37,6 +37,9 @@ public class ImageInteractionsParserObject {
             JSONObject interactionJson = mInteractions.getJSONObject(x);
             DerpibooruImageInteraction.InteractionType interaction =
                     getImageInteractionType(interactionJson);
+            if (interaction == null) {
+                continue;
+            }
             int imageId = interactionJson.getInt("image_id");
             if (!mInteractionsByImage.containsKey(imageId)) {
                 mInteractionsByImage.put(imageId, EnumSet.of(interaction));

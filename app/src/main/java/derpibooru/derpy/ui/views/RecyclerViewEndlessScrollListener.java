@@ -1,7 +1,7 @@
 package derpibooru.derpy.ui.views;
 
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 /**
  * @author https://gist.github.com/rogerhu/17aca6ad4dbdb3fa5892

@@ -2,7 +2,7 @@ package derpibooru.derpy.ui.views.imagedetailedview;
 
 import android.content.Context;
 import android.content.Intent;
-import android.support.v7.widget.ShareActionProvider;
+import androidx.appcompat.widget.ShareActionProvider;
 
 import java.util.List;
 

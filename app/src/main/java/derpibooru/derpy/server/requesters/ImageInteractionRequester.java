@@ -54,7 +54,7 @@ public class ImageInteractionRequester extends AuthenticatedApiRequester<Derpibo
     @Override
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
-        sb.append(DERPIBOORU_DOMAIN).append(DERPIBOORU_API_ENDPOINT);
+        sb.append(DERPIBOORU_DOMAIN).append("api/v2/");
         if (mType == DerpibooruImageInteraction.InteractionType.Fave
                 || mType == DerpibooruImageInteraction.InteractionType.ClearFave) {
             sb.append("interactions/fave.json");

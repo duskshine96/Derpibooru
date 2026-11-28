@@ -2,16 +2,16 @@ package derpibooru.derpy.ui.fragments;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v4.widget.SwipeRefreshLayout;
-import android.support.v7.widget.RecyclerView;
-import android.support.v7.widget.SimpleItemAnimator;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import java.util.List;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruImageThumb;
@@ -46,8 +46,8 @@ public abstract class ImageListFragment extends NavigationDrawerUserFragment {
     private PaginatedListPresenter<DerpibooruImageThumb> mImageListPresenter;
     private Bundle mSavedInstanceState;
 
-    @Bind(R.id.layoutImageRefresh) SwipeRefreshLayout refreshLayout;
-    @Bind(R.id.viewImages) ImageListRecyclerView recyclerView;
+    @BindView(R.id.layoutImageRefresh) SwipeRefreshLayout refreshLayout;
+    @BindView(R.id.viewImages) ImageListRecyclerView recyclerView;
 
     /**
      * Returns an inflated image list view.
@@ -153,6 +153,5 @@ public abstract class ImageListFragment extends NavigationDrawerUserFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        ButterKnife.unbind(this);
     }
 }

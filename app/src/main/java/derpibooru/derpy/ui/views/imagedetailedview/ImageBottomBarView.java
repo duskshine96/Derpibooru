@@ -2,9 +2,9 @@ package derpibooru.derpy.ui.views.imagedetailedview;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.app.FragmentManager;
-import android.support.v4.view.ViewPager;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.FragmentManager;
+import androidx.viewpager.widget.ViewPager;
 import android.util.AttributeSet;
 import android.view.View;
 import android.widget.LinearLayout;
@@ -14,7 +14,7 @@ import com.google.common.collect.ImmutableBiMap;
 
 import java.util.Map;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import butterknife.OnClick;
 import butterknife.OnPageChange;
@@ -37,11 +37,11 @@ public class ImageBottomBarView extends LinearLayout {
                     .put(R.id.buttonFave, ImageBottomBarTabAdapter.ImageBottomBarTab.Faves)
                     .put(R.id.buttonComments, ImageBottomBarTabAdapter.ImageBottomBarTab.Comments).build();
 
-    @Bind(R.id.buttonFave) AccentColorIconButton buttonFave;
-    @Bind(R.id.buttonComments) AccentColorIconButton buttonComments;
+    @BindView(R.id.buttonFave) AccentColorIconButton buttonFave;
+    @BindView(R.id.buttonComments) AccentColorIconButton buttonComments;
 
-    @Bind(R.id.bottomBarHeaderLayout) View tabPagerHeader;
-    @Bind(R.id.bottomTabsPager) ViewPager tabPager;
+    @BindView(R.id.bottomBarHeaderLayout) View tabPagerHeader;
+    @BindView(R.id.bottomTabsPager) ViewPager tabPager;
 
     private BottomBarHandler mHandler;
 

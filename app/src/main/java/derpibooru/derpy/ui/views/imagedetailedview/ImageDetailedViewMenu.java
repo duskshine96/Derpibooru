@@ -3,12 +3,13 @@ package derpibooru.derpy.ui.views.imagedetailedview;
 import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v4.content.ContextCompat;
-import android.support.v4.view.MenuItemCompat;
-import android.support.v7.widget.ShareActionProvider;
-import android.support.v7.widget.Toolbar;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.MenuItemCompat;
+import androidx.appcompat.widget.ShareActionProvider;
+import androidx.appcompat.widget.Toolbar;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
@@ -98,9 +99,6 @@ abstract class ImageDetailedViewMenu implements Toolbar.OnMenuItemClickListener 
     private void initializeImageDownload() {
         mImageDownload = new ImageDownload(
                 mContext, mImageInfo.getThumb().getId(), getImageTagNames(), mImageInfo.getDownloadUrl());
-        if (hasStoragePermissions() && mImageDownload.isDownloaded()) {
-            mImageDownload = null;
-        }
     }
 
     private void initializeShareProviders(Menu menu, @Nullable Bundle savedInstanceState) {
@@ -129,11 +127,18 @@ abstract class ImageDetailedViewMenu implements Toolbar.OnMenuItemClickListener 
             tagListBuilder.append(tag.getName());
             tagListBuilder.append(", ");
         }
-        tagListBuilder.delete(tagListBuilder.length() - 2, tagListBuilder.length()); /* remove ', ' */
+        if (tagListBuilder.length() >= 2) {
+            tagListBuilder.delete(tagListBuilder.length() - 2, tagListBuilder.length()); /* remove ', ' */
+        }
         return tagListBuilder.toString();
     }
 
     private boolean hasStoragePermissions() {
+        /* DownloadManager can write to the public Pictures directory without
+         * the legacy storage permission on Android 10 and newer. */
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return true;
+        }
         return ContextCompat.checkSelfPermission(mContext, Manifest.permission.WRITE_EXTERNAL_STORAGE)
                 == PackageManager.PERMISSION_GRANTED;
     }

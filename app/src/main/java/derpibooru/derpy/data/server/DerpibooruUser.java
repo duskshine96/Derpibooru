@@ -3,6 +3,8 @@ package derpibooru.derpy.data.server;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import java.util.Collections;
+
 public class DerpibooruUser implements Parcelable {
     private final boolean mIsLoggedIn;
     private final String mUsername;
@@ -13,6 +15,14 @@ public class DerpibooruUser implements Parcelable {
         mUsername = username;
         mAvatarUrl = avatarUrl;
         mIsLoggedIn = !username.isEmpty();
+    }
+
+    public static DerpibooruUser anonymous() {
+        return new DerpibooruUser("", "https://derpicdn.net/img/view/2016/11/8/1291192.svg")
+                .setCurrentFilter(new DerpibooruFilter(
+                        0, "Default filter",
+                        Collections.<Integer>emptyList(),
+                        Collections.<Integer>emptyList()));
     }
 
     public boolean isLoggedIn() {

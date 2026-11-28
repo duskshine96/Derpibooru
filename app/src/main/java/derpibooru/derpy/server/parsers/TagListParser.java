@@ -21,20 +21,34 @@ public class TagListParser implements ServerResponseParser<List<DerpibooruTagDet
         ArrayList<DerpibooruTagDetailed> output = new ArrayList<>();
 
         JSONObject json = new JSONObject(rawResponse);
-        JSONArray tags = json.getJSONArray("tags");
+        JSONArray tags = json.optJSONArray("tags");
+        if (tags == null) {
+            tags = new JSONArray();
+        }
 
         int tagCount = tags.length();
         for (int x = 0; x < tagCount; x++) {
             JSONObject source = tags.getJSONObject(x);
-            String spoilerUrl = source.isNull("spoiler_image_uri") ? ""
-                                                                   : ("https:" + source.getString("spoiler_image_uri"));
-            DerpibooruTagDetailed tf = new DerpibooruTagDetailed(
-                    source.getInt("id"), source.getInt("images"), source.getString("name"),
-                    source.getString("short_description"), source.getString("description"), spoilerUrl);
-            output.add(tf);
+            String spoilerUri = source.optString("spoiler_image_uri", "");
+            String spoilerUrl = spoilerUri.isEmpty() ? "" : absoluteUrl(spoilerUri);
+            DerpibooruTagDetailed tag = new DerpibooruTagDetailed(
+                    source.optInt("id", 0),
+                    source.optInt("images", 0),
+                    source.optString("name", ""),
+                    source.optString("short_description", ""),
+                    source.optString("description", ""),
+                    spoilerUrl);
+            output.add(tag);
         }
 
         output.addAll(mTagsToAppend);
         return output;
+    }
+
+    private String absoluteUrl(String url) {
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            return url;
+        }
+        return "https:" + url;
     }
 }

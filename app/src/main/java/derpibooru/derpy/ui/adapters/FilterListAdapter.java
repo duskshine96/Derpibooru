@@ -1,7 +1,7 @@
 package derpibooru.derpy.ui.adapters;
 
-import android.support.v7.widget.AppCompatButton;
-import android.support.v7.widget.RecyclerView;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,7 +10,7 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruFilter;
@@ -72,8 +72,8 @@ public class FilterListAdapter extends RecyclerView.Adapter<FilterListAdapter.Vi
         holder.textUsedBy.setText(String.format("Used by %d people",
                                                 filter.getUserCount()));
         holder.textStatistics.setText(String.format("Spoilers %d tags and hides %d tags",
-                                                    filter.getSpoileredTagNames().size(),
-                                                    filter.getHiddenTagNames().size()));
+                                                    filter.getSpoileredTags().size(),
+                                                    filter.getHiddenTags().size()));
         holder.textDescription.setText(filter.getDescription());
     }
 
@@ -83,13 +83,13 @@ public class FilterListAdapter extends RecyclerView.Adapter<FilterListAdapter.Vi
     }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
-        @Bind(R.id.textName) TextView textName;
-        @Bind(R.id.textUsedBy) TextView textUsedBy;
-        @Bind(R.id.textStatistics) TextView textStatistics;
-        @Bind(R.id.textDescription) TextView textDescription;
+        @BindView(R.id.textName) TextView textName;
+        @BindView(R.id.textUsedBy) TextView textUsedBy;
+        @BindView(R.id.textStatistics) TextView textStatistics;
+        @BindView(R.id.textDescription) TextView textDescription;
 
-        @Bind(R.id.buttonDetails) AppCompatButton buttonDetails;
-        @Bind(R.id.buttonUse) AppCompatButton buttonUse;
+        @BindView(R.id.buttonDetails) AppCompatButton buttonDetails;
+        @BindView(R.id.buttonUse) AppCompatButton buttonUse;
 
         ViewHolder(View v) {
             super(v);

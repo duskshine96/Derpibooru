@@ -3,9 +3,10 @@ package derpibooru.derpy.ui;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
-import android.support.v7.app.AlertDialog;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 
+import derpibooru.derpy.Derpibooru;
 import derpibooru.derpy.R;
 import derpibooru.derpy.UserManager;
 import derpibooru.derpy.data.server.DerpibooruUser;
@@ -16,6 +17,10 @@ public class SplashUserLoaderActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (((Derpibooru) getApplication()).getApiKey().isEmpty()) {
+            launchMainActivity(DerpibooruUser.anonymous());
+            return;
+        }
         loadUserDataFromServer();
     }
 
@@ -50,6 +55,14 @@ public class SplashUserLoaderActivity extends AppCompatActivity {
                     public void onClick(DialogInterface arg0, int arg1) {
                         mUserManager.refresh();
                     }
-                }).create();
+                })
+                .setNegativeButton(R.string.continue_as_guest, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        ((Derpibooru) getApplication()).clearApiKey();
+                        launchMainActivity(DerpibooruUser.anonymous());
+                    }
+                })
+                .create();
     }
 }

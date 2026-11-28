@@ -25,8 +25,9 @@ public class ImageListProvider extends PaginatedListProvider<DerpibooruImageThum
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
         sb.append(DERPIBOORU_DOMAIN);
-        sb.append("images.json");
-        sb.append("?perpage=");
+        sb.append(DERPIBOORU_API_ENDPOINT);
+        sb.append("search/images?q=*");
+        sb.append("&per_page=");
         sb.append(IMAGES_PER_PAGE);
         sb.append("&page=");
         sb.append(getCurrentPage());

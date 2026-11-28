@@ -20,8 +20,8 @@
         android:background="#64000000">
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonUnspoiler"
-            app:buttonIcon="@drawable/ic_visibility_white_24dp"
-            app:buttonText=""
+            app:accentButtonIcon="@drawable/ic_visibility_white_24dp"
+            app:accentButtonText=""
             android:paddingLeft="12dp"
             android:paddingRight="12dp"
             android:layout_width="wrap_content"
@@ -39,8 +39,8 @@
         android:background="#64000000">
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonFave"
-            app:buttonIcon="@drawable/ic_star_white_24dp"
-            app:buttonText="1922"
+            app:accentButtonIcon="@drawable/ic_star_white_24dp"
+            app:accentButtonText="1922"
             android:textColor="@color/colorTextLight"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
@@ -48,8 +48,8 @@
             android:paddingLeft="5dp"/>
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonUpvote"
-            app:buttonIcon="@drawable/ic_thumb_up_white_24dp"
-            app:buttonText="2490"
+            app:accentButtonIcon="@drawable/ic_thumb_up_white_24dp"
+            app:accentButtonText="2490"
             android:textColor="@color/colorTextLight"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
@@ -68,8 +68,8 @@
         android:background="#64000000">
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonScore"
-            app:buttonIcon="@drawable/ic_poll_white_24dp"
-            app:buttonText="2133"
+            app:accentButtonIcon="@drawable/ic_poll_white_24dp"
+            app:accentButtonText="2133"
             android:textColor="@color/colorTextLight"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
@@ -77,8 +77,8 @@
             android:paddingLeft="5dp"/>
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonComments"
-            app:buttonIcon="@drawable/ic_comment_white_24dp"
-            app:buttonText="1092"
+            app:accentButtonIcon="@drawable/ic_comment_white_24dp"
+            app:accentButtonText="1092"
             android:textColor="@color/colorTextLight"
             android:layout_width="wrap_content"
             android:layout_height="48dp"

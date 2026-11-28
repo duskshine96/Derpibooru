@@ -1,11 +1,11 @@
 package derpibooru.derpy.ui.fragments;
 
 import android.os.Bundle;
-import android.support.design.widget.Snackbar;
-import android.support.v7.app.ActionBar;
-import android.support.v7.app.AppCompatActivity;
-import android.support.v7.widget.LinearLayoutManager;
-import android.support.v7.widget.RecyclerView;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -14,7 +14,7 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import java.util.List;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruFilter;
@@ -32,8 +32,8 @@ public class FilterListFragment extends NavigationDrawerUserFragment {
     private FilterListProvider mFilterListProvider;
     private OnFilterChangeListener mFilterChangeListener;
 
-    @Bind(R.id.viewFilterList) RecyclerView mFilterListView;
-    @Bind(R.id.progressFilterList) AccentColorProgressBar mProgressView;
+    @BindView(R.id.viewFilterList) RecyclerView mFilterListView;
+    @BindView(R.id.progressFilterList) AccentColorProgressBar mProgressView;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -128,7 +128,6 @@ public class FilterListFragment extends NavigationDrawerUserFragment {
     }
 
     private void setCurrentFilter(DerpibooruFilter newFilter) {
-        Log.d("auzbuzzard", String.format("newFilter: %s", newFilter.getName()));
         new FilterChangeRequester(getContext(), new QueryHandler<Boolean>() {
             @Override
             public void onQueryExecuted(Boolean result) {
@@ -161,6 +160,5 @@ public class FilterListFragment extends NavigationDrawerUserFragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        ButterKnife.unbind(this);
     }
 }

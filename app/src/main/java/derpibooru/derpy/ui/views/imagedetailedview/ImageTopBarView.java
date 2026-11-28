@@ -5,15 +5,15 @@ import android.util.AttributeSet;
 import android.view.View;
 import android.widget.FrameLayout;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.ui.views.AccentColorIconButton;
 
 public class ImageTopBarView extends FrameLayout {
-    @Bind(R.id.buttonScore) AccentColorIconButton buttonScore;
-    @Bind(R.id.buttonUpvote) AccentColorIconButton buttonUpvote;
-    @Bind(R.id.buttonDownvote) AccentColorIconButton buttonDownvote;
+    @BindView(R.id.buttonScore) AccentColorIconButton buttonScore;
+    @BindView(R.id.buttonUpvote) AccentColorIconButton buttonUpvote;
+    @BindView(R.id.buttonDownvote) AccentColorIconButton buttonDownvote;
 
     public ImageTopBarView(Context context, AttributeSet attrs) {
         super(context, attrs);

@@ -1,9 +1,10 @@
 package derpibooru.derpy.server.providers;
 
 import android.content.Context;
-import android.util.Log;
 
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
+import java.util.ArrayList;
 import java.util.List;
 
 import derpibooru.derpy.data.server.DerpibooruFilter;
@@ -28,32 +29,44 @@ public class SearchProvider extends ImageListProvider {
     protected String generateUrl() {
         try {
             StringBuilder sb = new StringBuilder();
-            String searchString = URLEncoder.encode(mSearchOptions.getSearchQuery(), "UTF-8");
-            if (mSearchOptions.getFilterParams() != null) {
-                // Derpibooru use the search field to indicate the specific user lists
-                searchString += "," + mSearchOptions.getFilterParams();
-            }
-
             sb.append(DERPIBOORU_DOMAIN)
-                    .append("search.json?utf8=✓")
-                    .append("&sbq=").append(searchString)
+                    .append(DERPIBOORU_API_ENDPOINT)
+                    .append("search/images?q=")
+                    .append(URLEncoder.encode(buildSearchQuery(), "UTF-8"))
                     .append("&sf=").append(sortByParams())
                     .append("&sd=").append(sortDirectionParams())
-                    //.append("&faves=").append(filterParams(mSearchOptions.getFavesFilter())) // TODO: remove this non-existent API
-                    //.append("&upvotes=").append(filterParams(mSearchOptions.getUpvotesFilter())) // TODO: remove this non-existent API
-                    //.append("&uploads=").append(filterParams(mSearchOptions.getUploadsFilter())) // TODO: remove this non-existent API
-                    //.append("&watched=").append(filterParams(mSearchOptions.getWatchedTagsFilter())) // TODO: remove this non-existent API
-                    .append("&min_score=").append(scoreFilterParams(mSearchOptions.getMinScore())) // TODO: replace this API with sth newer
-                    .append("&max_score=").append(scoreFilterParams(mSearchOptions.getMaxScore())); // TODO: replace this API with sth newer
-            sb.append("&perpage=");
-            sb.append(IMAGES_PER_PAGE);
-            sb.append("&page=");
-            sb.append(super.getCurrentPage());
-            Log.d("auzbuzzard", "url: " + sb.toString());
+                    .append("&per_page=").append(IMAGES_PER_PAGE)
+                    .append("&page=").append(super.getCurrentPage());
             return sb.toString();
-        } catch (Exception e) {
+        } catch (UnsupportedEncodingException e) {
             return null;
         }
+    }
+
+    private String buildSearchQuery() {
+        List<String> terms = new ArrayList<>();
+        String query = mSearchOptions.getSearchQuery();
+        if (query != null && !query.isEmpty() && !"*".equals(query.trim())) {
+            terms.add(query.trim());
+        }
+        String userFilter = mSearchOptions.getFilterParams();
+        if (userFilter != null && !userFilter.isEmpty()) {
+            terms.add(userFilter);
+        }
+        if (mSearchOptions.getMinScore() != null) {
+            terms.add("score.gte:" + mSearchOptions.getMinScore());
+        }
+        if (mSearchOptions.getMaxScore() != null) {
+            terms.add("score.lte:" + mSearchOptions.getMaxScore());
+        }
+        StringBuilder builder = new StringBuilder();
+        for (String term : terms) {
+            if (builder.length() > 0) {
+                builder.append(' ');
+            }
+            builder.append(term);
+        }
+        return builder.length() == 0 ? "*" : builder.toString();
     }
 
     private String sortByParams() {
@@ -69,7 +82,7 @@ public class SearchProvider extends ImageListProvider {
             case Height:
                 return "height";
             case Comments:
-                return "comments";
+                return "comment_count";
             case Random:
                 return "random";
         }
@@ -84,21 +97,5 @@ public class SearchProvider extends ImageListProvider {
                 return "asc";
         }
         return "";
-    }
-
-//    private String filterParams(DerpibooruSearchOptions.UserPicksFilter filter) {
-//        switch (filter) {
-//            case No:
-//                return "";
-//            case UserPicksOnly:
-//                return "only";
-//            case NoUserPicks:
-//                return "not";
-//        }
-//        return "";
-//    }
-
-    private String scoreFilterParams(Integer option) {
-        return (option != null) ? Integer.toString(option) : "";
     }
 }

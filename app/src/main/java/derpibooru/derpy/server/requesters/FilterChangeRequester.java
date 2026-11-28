@@ -1,57 +1,29 @@
 package derpibooru.derpy.server.requesters;
 
 import android.content.Context;
-import android.util.Log;
 
-import java.util.HashMap;
-import java.util.Map;
-
+import derpibooru.derpy.Derpibooru;
 import derpibooru.derpy.data.server.DerpibooruFilter;
 import derpibooru.derpy.server.QueryHandler;
 
-public class FilterChangeRequester extends AuthenticatedRequester<Boolean> {
-    private String mAuthenticityToken;
-    private DerpibooruFilter mNewFilter;
+/**
+ * In Philomena the active filter is selected per request via the {@code filter_id}
+ * parameter, so switching filters is a local operation.
+ */
+public class FilterChangeRequester {
+    private final Context mContext;
+    private final QueryHandler<Boolean> mHandler;
+    private final DerpibooruFilter mNewFilter;
 
-    public FilterChangeRequester(Context context, final QueryHandler<Boolean> handler,
+    public FilterChangeRequester(Context context, QueryHandler<Boolean> handler,
                                  DerpibooruFilter newFilter) {
-        super(context, handler);
+        mContext = context;
+        mHandler = handler;
         mNewFilter = newFilter;
     }
 
-    @Override
-    protected Map<String, String> generateForm() {
-        Map<String, String> form = new HashMap<>(1);
-        form.put("authenticity_token", mAuthenticityToken);
-        return form;
-    }
-
-    @Override
-    protected String generateUrl() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(DERPIBOORU_DOMAIN).append("filters/current");
-        sb.append("?id=").append(mNewFilter.getId());
-        Log.d("auzbuzzard", String.format("FilterChangeRequester::generateUrl url: %s", sb.toString()));
-        return sb.toString();
-    }
-
-    @Override
     public void fetch() {
-        fetchToken();
-    }
-
-    /**
-     * For filter change requests, the response code returned by server on success is 302.
-     */
-    @Override
-    public int getSuccessResponseCode() {
-        return 302;
-    }
-
-    @Override
-    protected void onTokenFetched(String token) {
-        Log.d("auzbuzzard", String.format("token: %s", token));
-        mAuthenticityToken = token;
-        executeQuery(null);
+        ((Derpibooru) mContext.getApplicationContext()).setFilterId(mNewFilter.getId());
+        mHandler.onQueryExecuted(true);
     }
 }

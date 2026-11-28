@@ -4,6 +4,7 @@ import android.content.Context;
 
 import java.util.List;
 
+import derpibooru.derpy.Derpibooru;
 import derpibooru.derpy.data.server.DerpibooruFilter;
 import derpibooru.derpy.server.QueryHandler;
 import derpibooru.derpy.server.parsers.FilterListParser;
@@ -15,10 +16,9 @@ public class FilterListProvider extends Provider<List<DerpibooruFilter>> {
 
     @Override
     protected String generateUrl() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(DERPIBOORU_DOMAIN);
-        sb.append("filters.json");
-        return sb.toString();
+        Derpibooru app = (Derpibooru) mContext.getApplicationContext();
+        String endpoint = app.getApiKey().isEmpty() ? "filters/system" : "filters/user";
+        return DERPIBOORU_DOMAIN + DERPIBOORU_API_ENDPOINT + endpoint;
     }
 
     @Override

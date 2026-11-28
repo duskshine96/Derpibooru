@@ -13,7 +13,7 @@
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="match_parent"
-        app:buttonText="1766"
+        app:accentButtonText="1766"
         android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
         android:textColor="@color/colorTextLight"
         android:background="@drawable/selector_toolbar_button" />
@@ -23,10 +23,10 @@
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="match_parent"
-        app:buttonText="2800"
+        app:accentButtonText="2800"
         android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
         android:textColor="@color/colorTextLight"
-        app:buttonIcon="@drawable/ic_thumb_up_white_24dp"
+        app:accentButtonIcon="@drawable/ic_thumb_up_white_24dp"
         android:background="@drawable/selector_toolbar_button" />
     <!-- downvote -->
     <derpibooru.derpy.ui.views.AccentColorIconButton
@@ -34,9 +34,9 @@
         android:layout_width="0dp"
         android:layout_weight="1"
         android:layout_height="match_parent"
-        app:buttonText="1034"
+        app:accentButtonText="1034"
         android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
         android:textColor="@color/colorTextLight"
-        app:buttonIcon="@drawable/ic_thumb_down_white_24dp"
+        app:accentButtonIcon="@drawable/ic_thumb_down_white_24dp"
         android:background="@drawable/selector_toolbar_button" />
 </LinearLayout>

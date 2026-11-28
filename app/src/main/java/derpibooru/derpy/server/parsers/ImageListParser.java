@@ -44,12 +44,18 @@ public class ImageListParser implements ServerResponseParser<List<DerpibooruImag
         int imgCount = images.length();
         for (int x = 0; x < imgCount; x++) {
             JSONObject img = images.getJSONObject(x);
+            JSONArray tagIds = img.optJSONArray("tag_ids");
+            String spoilerImageUrl = mSpoilers.getSpoileredTagImageUrl(
+                    tagIds == null ? new JSONArray() : tagIds);
+            if (spoilerImageUrl.isEmpty() && img.optBoolean("spoilered", false)) {
+                spoilerImageUrl = ImageFilterParserObject.HIDDEN_TAG_IMAGE_RESOURCE_URI;
+            }
             DerpibooruImageThumb it = new DerpibooruImageThumb(
                     img.getInt("id"), img.getInt("upvotes"), img.getInt("downvotes"),
                     img.getInt("faves"), img.getInt("comment_count"),
                     getAbsoluteUrl(img.getJSONObject("representations").getString("thumb")),
                     getAbsoluteUrl(img.getJSONObject("representations").getString("large")),
-                    mSpoilers.getSpoileredTagImageUrl(img.getJSONArray("tag_ids")),
+                    spoilerImageUrl,
                     mInteractions.getImageInteractionsForImage(img.getInt("id")));
             out.add(it);
         }
@@ -57,6 +63,12 @@ public class ImageListParser implements ServerResponseParser<List<DerpibooruImag
     }
 
     private String getAbsoluteUrl(String relativeUrl) {
-        return String.format("https:%s", relativeUrl);
+        if (relativeUrl.startsWith("http://") || relativeUrl.startsWith("https://")) {
+            return relativeUrl;
+        }
+        if (relativeUrl.startsWith("//")) {
+            return "https:" + relativeUrl;
+        }
+        return "https:" + relativeUrl;
     }
 }

@@ -1,19 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest package="derpibooru.derpy"
-          xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+                     android:maxSdkVersion="28"/>
     <!-- TODO: test with RTL layouts -->
     <application
         android:name=".Derpibooru"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="false"
+        android:usesCleartextTraffic="false"
         android:theme="@style/AppTheme">
         <activity
             android:name=".ui.SplashUserLoaderActivity"
+            android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/AppTheme.SplashScreen">
             <intent-filter>
@@ -36,16 +38,13 @@
         </activity>
         <!-- used for image sharing -->
         <provider
-            android:name="com.commonsware.cwac.provider.StreamProvider"
-            android:authorities="derpibooru.derpy.ui.ImageActivity"
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="derpibooru.derpy.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
-                android:name="com.commonsware.cwac.provider.STREAM_PROVIDER_PATHS"
+                android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/share_path"/>
-            <meta-data
-                android:name="com.commonsware.cwac.provider.USE_LEGACY_CURSOR_WRAPPER"
-                android:value="true"/>
         </provider>
     </application>
 </manifest>

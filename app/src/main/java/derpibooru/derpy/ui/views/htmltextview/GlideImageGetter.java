@@ -2,7 +2,7 @@ package derpibooru.derpy.ui.views.htmltextview;
 
 import android.content.Context;
 import android.graphics.drawable.Drawable;
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 import android.text.Html;
 import android.widget.TextView;
 

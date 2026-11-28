@@ -13,7 +13,7 @@ import derpibooru.derpy.server.parsers.ServerResponseParser;
  */
 public abstract class Provider<T> {
     protected static final String DERPIBOORU_DOMAIN = "https://derpibooru.org/";
-    protected static final String DERPIBOORU_API_ENDPOINT = "api/v2/";
+    protected static final String DERPIBOORU_API_ENDPOINT = "api/v1/json/";
 
     protected final QueryHandler<T> mHandler;
     protected final Context mContext;

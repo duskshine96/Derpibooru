@@ -1,6 +1,6 @@
 package derpibooru.derpy.ui.representations;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.text.format.DateUtils;
 import android.util.Log;
 

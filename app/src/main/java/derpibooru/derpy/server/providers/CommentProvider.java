@@ -35,40 +35,15 @@ public class CommentProvider extends Provider<DerpibooruComment> {
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
         sb.append(DERPIBOORU_DOMAIN);
-        sb.append("comment/");
+        sb.append(DERPIBOORU_API_ENDPOINT);
+        sb.append("comments/");
         sb.append(mCommentId);
         return sb.toString();
     }
 
     @Override
     public void fetch() {
-        /* TODO: shorten & clean this up */
-        /* FIXME: code dupe see CommentListProvider */
-        new TagProvider(mContext, new QueryHandler<List<DerpibooruTagDetailed>>() {
-            @Override
-            public void onQueryExecuted(final List<DerpibooruTagDetailed> spoileredTags) {
-                new TagProvider(mContext, new QueryHandler<List<DerpibooruTagDetailed>>() {
-                    @Override
-                    public void onQueryExecuted(List<DerpibooruTagDetailed> hiddenTags) {
-                        fetchWithTags(spoileredTags, hiddenTags);
-                    }
-
-                    @Override
-                    public void onQueryFailed() {
-                        mHandler.onQueryFailed();
-                    }
-                }).tags(mFilter.getHiddenTags()).fetch();
-            }
-
-            @Override
-            public void onQueryFailed() {
-                mHandler.onQueryFailed();
-            }
-        }).tags(mFilter.getSpoileredTags()).fetch();
-    }
-
-    private void fetchWithTags(List<DerpibooruTagDetailed> spoileredTags, List<DerpibooruTagDetailed> hiddenTags) {
-        super.executeQuery(new CommentParser(spoileredTags, hiddenTags));
+        super.executeQuery(new CommentParser());
     }
 }
 

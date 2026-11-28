@@ -5,14 +5,14 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
-import android.support.v7.widget.ShareActionProvider;
+import androidx.annotation.Nullable;
+import androidx.appcompat.widget.ShareActionProvider;
+import androidx.core.content.FileProvider;
 import android.util.Log;
 
 import com.bumptech.glide.load.resource.bitmap.GlideBitmapDrawable;
 import com.bumptech.glide.load.resource.drawable.GlideDrawable;
 import com.bumptech.glide.load.resource.gif.GifDrawable;
-import com.commonsware.cwac.provider.StreamProvider;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -35,7 +35,7 @@ import derpibooru.derpy.R;
  */
 class ImageShare {
     private static final String EXTRAS_INTENT_SAVED_STATE = "derpibooru.derpy.ImageShareIntentSaved";
-    private static final String PROVIDER_AUTHORITY = "derpibooru.derpy.ui.ImageActivity";
+    private static final String PROVIDER_AUTHORITY = "derpibooru.derpy.fileprovider";
     private static final Uri PROVIDER = Uri.parse("content://" + PROVIDER_AUTHORITY);
 
     private static final String IMAGE_SHARE_CACHE_DIR = "shared";
@@ -120,7 +120,7 @@ class ImageShare {
                 cachedImage = getCachedGif((GifDrawable) mImageResource);
             }
             if (cachedImage != null) {
-                Uri sharedUri = StreamProvider.getUriForFile("derpibooru.derpy.ui.ImageActivity", cachedImage);
+                Uri sharedUri = FileProvider.getUriForFile(mContext, PROVIDER_AUTHORITY, cachedImage);
                 if (sharedUri != null) {
                     return new Intent()
                             .setAction(Intent.ACTION_SEND)

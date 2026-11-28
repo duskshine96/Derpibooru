@@ -2,8 +2,8 @@
 <resources>
     <!-- see ui.views -->
     <declare-styleable name="AccentColorIconButton">
-        <attr name="buttonIcon" format="integer" />
-        <attr name="buttonText" format="string" />
+        <attr name="accentButtonIcon" format="reference" />
+        <attr name="accentButtonText" format="string" />
     </declare-styleable>
     <!-- see ui.views.FlowLayout class -->
     <declare-styleable name="FlowLayout">

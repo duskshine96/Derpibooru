@@ -22,6 +22,7 @@ public class ImageDetailedProvider extends Provider<DerpibooruImageDetailed> {
     protected String generateUrl() {
         StringBuilder sb = new StringBuilder();
         sb.append(DERPIBOORU_DOMAIN);
+        sb.append(DERPIBOORU_API_ENDPOINT);
         sb.append("images/");
         sb.append(mId);
         return sb.toString();

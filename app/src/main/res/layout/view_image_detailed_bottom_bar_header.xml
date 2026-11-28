@@ -18,8 +18,8 @@
             android:textColor="@color/colorTextLight"
             android:textSize="24sp"
             android:textStyle="bold"
-            app:buttonText=""
-            app:buttonIcon="@drawable/ic_info_white_24dp"/>
+            app:accentButtonText=""
+            app:accentButtonIcon="@drawable/ic_info_white_24dp"/>
         <!-- faves -->
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonFave"
@@ -29,8 +29,8 @@
             android:background="@drawable/selector_toolbar_button"
             android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
             android:textColor="@color/colorTextLight"
-            app:buttonText="1400"
-            app:buttonIcon="@drawable/ic_star_white_24dp"/>
+            app:accentButtonText="1400"
+            app:accentButtonIcon="@drawable/ic_star_white_24dp"/>
         <!-- comments -->
         <derpibooru.derpy.ui.views.AccentColorIconButton
             android:id="@+id/buttonComments"
@@ -40,7 +40,7 @@
             android:background="@drawable/selector_toolbar_button"
             android:textAppearance="@style/TextAppearance.Widget.AppCompat.Toolbar.Title"
             android:textColor="@color/colorTextLight"
-            app:buttonText="1400"
-            app:buttonIcon="@drawable/ic_comment_white_24dp"/>
+            app:accentButtonText="1400"
+            app:accentButtonIcon="@drawable/ic_comment_white_24dp"/>
     </LinearLayout>
 </merge>

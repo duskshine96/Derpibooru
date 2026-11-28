@@ -2,7 +2,7 @@ package derpibooru.derpy.ui.fragments;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.support.v4.app.Fragment;
+import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,7 +14,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.BindColor;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
@@ -25,15 +25,15 @@ public class BrowseOptionsFragment extends Fragment {
     @BindColor(R.color.colorTextDark) int textColor;
     @BindColor(R.color.colorAccent) int accentColor;
 
-    @Bind(R.id.textSearch) AutoCompleteTextView searchText;
-    @Bind(R.id.spinnerSortBy) Spinner sortBy;
-    @Bind(R.id.spinnerSortDirection) Spinner sortDirection;
-    @Bind(R.id.spinnerFavesFilter) Spinner favesFilter;
-    @Bind(R.id.spinnerUpvotesFilter) Spinner upvotesFilter;
-    @Bind(R.id.spinnerUploadsFilter) Spinner uploadsFilter;
-    @Bind(R.id.spinnerWatchedTagsFilter) Spinner watchedTagsFilter;
-    @Bind(R.id.textMinScore) EditText minScore;
-    @Bind(R.id.textMaxScore) EditText maxScore;
+    @BindView(R.id.textSearch) AutoCompleteTextView searchText;
+    @BindView(R.id.spinnerSortBy) Spinner sortBy;
+    @BindView(R.id.spinnerSortDirection) Spinner sortDirection;
+    @BindView(R.id.spinnerFavesFilter) Spinner favesFilter;
+    @BindView(R.id.spinnerUpvotesFilter) Spinner upvotesFilter;
+    @BindView(R.id.spinnerUploadsFilter) Spinner uploadsFilter;
+    @BindView(R.id.spinnerWatchedTagsFilter) Spinner watchedTagsFilter;
+    @BindView(R.id.textMinScore) EditText minScore;
+    @BindView(R.id.textMaxScore) EditText maxScore;
 
     private SearchHistoryStorage mHistory;
 

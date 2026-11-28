@@ -13,6 +13,8 @@ import derpibooru.derpy.server.parsers.TagListParser;
 import derpibooru.derpy.storage.TagStorage;
 
 public class TagProvider extends Provider<List<DerpibooruTagDetailed>> {
+    private static final int TAGS_PER_REQUEST = 100;
+
     private List<DerpibooruTagDetailed> mCachedTags = new ArrayList<>();
     private TagStorage mTagStorage;
 
@@ -37,25 +39,28 @@ public class TagProvider extends Provider<List<DerpibooruTagDetailed>> {
 
     @Override
     protected String generateUrl() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(DERPIBOORU_DOMAIN);
-        sb.append(DERPIBOORU_API_ENDPOINT);
-        sb.append("tags/fetch_many.json?");
+        StringBuilder query = new StringBuilder();
         for (int tagId : mRequestedTagIds) {
-            try {
-                sb.append(URLEncoder.encode("ids[]", "UTF-8"))
-                        .append("=").append(tagId).append("&");
-            } catch (UnsupportedEncodingException e) {
-                break;
+            if (query.length() > 0) {
+                query.append(" OR ");
             }
+            query.append("id:").append(tagId);
         }
-        /* remove '&' */
-        sb.deleteCharAt(sb.length() - 1);
-        return sb.toString();
+        try {
+            return DERPIBOORU_DOMAIN + DERPIBOORU_API_ENDPOINT
+                    + "search/tags?q=" + URLEncoder.encode(query.toString(), "UTF-8")
+                    + "&per_page=" + TAGS_PER_REQUEST;
+        } catch (UnsupportedEncodingException e) {
+            return null;
+        }
     }
 
     @Override
     public void fetch() {
+        if (mRequestedTagIds == null || mRequestedTagIds.isEmpty()) {
+            mHandler.onQueryExecuted(new ArrayList<DerpibooruTagDetailed>());
+            return;
+        }
         if (mOverrideCache || !areTagsCached()) {
             super.executeQuery(new TagListParser(mCachedTags));
         }

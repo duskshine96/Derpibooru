@@ -3,9 +3,9 @@ package derpibooru.derpy.ui.fragments.imageactivity;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.Fragment;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -18,7 +18,7 @@ import com.bumptech.glide.load.resource.drawable.GlideDrawable;
 import com.bumptech.glide.request.RequestListener;
 import com.bumptech.glide.request.target.Target;
 
-import butterknife.Bind;
+import butterknife.BindView;
 import butterknife.ButterKnife;
 import derpibooru.derpy.R;
 import derpibooru.derpy.data.server.DerpibooruFilter;
@@ -26,7 +26,8 @@ import derpibooru.derpy.data.server.DerpibooruImageDetailed;
 import derpibooru.derpy.ui.animators.ImageDetailedViewAnimator;
 import derpibooru.derpy.ui.views.imagedetailedview.ImageDetailedView;
 import derpibooru.derpy.ui.views.imagedetailedview.ImageTagView;
-import uk.co.senab.photoview.PhotoViewAttacher;
+import com.github.chrisbanes.photoview.OnViewTapListener;
+import com.github.chrisbanes.photoview.PhotoViewAttacher;
 
 public class ImageActivityMainFragment extends Fragment {
     public static final String EXTRAS_IS_USER_LOGGED_IN = "derpibooru.derpy.IsLoggedIn";
@@ -34,8 +35,8 @@ public class ImageActivityMainFragment extends Fragment {
 
     private static final int REQUEST_WRITE_STORAGE = 142;
 
-    @Bind(R.id.imageView) ImageView imageView;
-    @Bind(R.id.imageDetailedView) ImageDetailedView imageDetailedView;
+    @BindView(R.id.imageView) ImageView imageView;
+    @BindView(R.id.imageDetailedView) ImageDetailedView imageDetailedView;
 
     private ImageActivityMainFragmentHandler mActivityCallbacks;
 
@@ -114,7 +115,13 @@ public class ImageActivityMainFragment extends Fragment {
 
                     @Override
                     public void requestImageDownloadPermissions() {
-                        requestPermissions(new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, REQUEST_WRITE_STORAGE);
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                            if (imageDetailedView != null) {
+                                imageDetailedView.onImageDownloadPermissionsGranted();
+                            }
+                        } else {
+                            requestPermissions(new String[] { Manifest.permission.WRITE_EXTERNAL_STORAGE }, REQUEST_WRITE_STORAGE);
+                        }
                     }
 
                     @Override
@@ -190,7 +197,7 @@ public class ImageActivityMainFragment extends Fragment {
         }
 
         private void attachPhotoView(ImageView target) {
-            new PhotoViewAttacher(target).setOnViewTapListener(new PhotoViewAttacher.OnViewTapListener() {
+            new PhotoViewAttacher(target).setOnViewTapListener(new OnViewTapListener() {
                 @Override
                 public void onViewTap(View view, float x, float y) {
                     imageDetailedView.toggleView();
